@@ -14,10 +14,8 @@ jobs:
         run: |
           set -euo pipefail
           unzip -oq portfolio-source.zip -x '.github/*'
-          find src public/licenses -type f -exec sed -i 's/
-$//' {} +
-          sed -i 's/
-$//' .gitignore README.md index.html package.json package-lock.json tsconfig.json vite.config.ts public/robots.txt public/favicon.svg public/documents/.gitignore
+          find src public/licenses -type f -exec sed -i 's/\r$//' {} +
+          sed -i 's/\r$//' .gitignore README.md index.html package.json package-lock.json tsconfig.json vite.config.ts public/robots.txt public/favicon.svg public/documents/.gitignore
           git add -- .gitignore README.md index.html package.json package-lock.json public src tsconfig.json vite.config.ts
           git rm -- portfolio-source.zip
           git -c core.whitespace=cr-at-eol diff --cached --check
