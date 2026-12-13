@@ -14,9 +14,13 @@ jobs:
         run: |
           set -euo pipefail
           unzip -oq portfolio-source.zip -x '.github/*'
-          git -c core.autocrlf=input add -- .gitignore README.md index.html package.json package-lock.json public src tsconfig.json vite.config.ts
+          find src public/licenses -type f -exec sed -i 's/
+$//' {} +
+          sed -i 's/
+$//' .gitignore README.md index.html package.json package-lock.json tsconfig.json vite.config.ts public/robots.txt public/favicon.svg public/documents/.gitignore
+          git add -- .gitignore README.md index.html package.json package-lock.json public src tsconfig.json vite.config.ts
           git rm -- portfolio-source.zip
-          git diff --cached --check
+          git -c core.whitespace=cr-at-eol diff --cached --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Add reviewed portfolio website source'
