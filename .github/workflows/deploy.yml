@@ -14,7 +14,7 @@ jobs:
         run: |
           set -euo pipefail
           unzip -oq portfolio-source.zip -x '.github/*'
-          git add -- .gitignore README.md index.html package.json package-lock.json public src tsconfig.json vite.config.ts
+          git -c core.autocrlf=input add -- .gitignore README.md index.html package.json package-lock.json public src tsconfig.json vite.config.ts
           git rm -- portfolio-source.zip
           git diff --cached --check
           git config user.name 'github-actions[bot]'
